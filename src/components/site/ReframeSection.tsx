@@ -28,8 +28,8 @@ export function ReframeSection() {
                 <div className="aspect-square overflow-hidden">
                   <img src={it.img} alt={it.q} loading="lazy" className="w-full h-full object-contain transition-transform duration-500 hover:scale-105" />
                 </div>
-                <div className="p-5">
-                  <div className="text-xs font-bold text-gold mb-2">{it.n}</div>
+                <div className="px-5 pt-2 pb-3">
+                  <div className="text-xs font-bold text-gold mb-1">{it.n}</div>
                   <p className="text-sm sm:text-base font-medium text-foreground leading-relaxed">{it.q}</p>
                 </div>
               </div>
