@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Send, ChevronDown, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-advisor.jpg";
+import heroMobileImg from "@/assets/hero-advisor-mobile.png";
 import { useDirection } from "@/hooks/useDirection";
 import { WHATSAPP_URL } from "@/lib/constants";
 
@@ -10,17 +11,20 @@ export function Hero() {
   const { isRtl } = useDirection();
 
   return (
-    <section className="relative bg-emerald-gradient text-primary-foreground xl:min-h-[680px]">
+    <section className="relative min-h-[640px] bg-emerald-gradient text-primary-foreground sm:min-h-0 xl:min-h-[680px]">
       {/* Background image */}
       <div className="absolute inset-0 overflow-hidden">
-        <img
-          src={heroImg}
-          alt={t("hero.imageAlt")}
-          className={`w-full h-full object-cover object-top opacity-55 ${isRtl ? "scale-x-[-1]" : ""}`}
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-        />
+        <picture className="block h-full w-full">
+          <source media="(max-width: 639px)" srcSet={heroMobileImg} />
+          <img
+            src={heroImg}
+            alt={t("hero.imageAlt")}
+            className={`w-full h-full object-cover object-center opacity-55 sm:object-top ${isRtl ? "scale-x-[-1]" : ""}`}
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+          />
+        </picture>
       </div>
 
       {/* Content wrapper — relative so the form can anchor to its bottom */}
@@ -30,15 +34,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="max-w-[58%] lg:max-w-[58%]"
+          className="max-w-[50%] sm:max-w-[58%] lg:max-w-[58%]"
         >
           <div className="text-xs sm:text-sm text-gold font-medium mb-4">
             {t("hero.eyebrow")}
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight">
             {t("hero.title")}
           </h1>
-          <p className="mt-5 text-sm sm:text-base lg:text-lg text-primary-foreground/85 leading-relaxed max-w-2xl">
+          <p className="mt-4 text-xs sm:mt-5 sm:text-base lg:text-lg text-primary-foreground/85 leading-relaxed max-w-2xl">
             {t("hero.sub")}
           </p>
 
