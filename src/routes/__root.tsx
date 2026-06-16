@@ -8,26 +8,30 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 import heroImg from "../assets/hero-advisor.jpg";
+import i18n from "../i18n";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { t } = useTranslation();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">صفحه پیدا نشد</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("system.notFoundTitle")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          صفحه‌ای که دنبال آن هستید وجود ندارد یا جابه‌جا شده است.
+          {t("system.notFoundBody")}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            بازگشت به خانه
+            {t("system.goHome")}
           </Link>
         </div>
       </div>
@@ -36,6 +40,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const { t } = useTranslation();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -46,10 +51,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          این صفحه بارگذاری نشد
+          {t("system.errorTitle")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          مشکلی پیش آمده است. می‌توانید دوباره تلاش کنید یا به صفحه اصلی برگردید.
+          {t("system.errorBody")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -59,13 +64,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            تلاش دوباره
+            {t("system.tryAgain")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            بازگشت به خانه
+            {t("system.goHome")}
           </a>
         </div>
       </div>
@@ -78,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Anfal Saleh — Dubai Real Estate Advisor" },
-      { name: "description", content: "مشاوره فارسی و خودمونی برای خرید، فروش و سرمایه‌گذاری ملک در دبی؛ بررسی پروژه، منطقه، سازنده، بودجه و پلن پرداخت." },
-      { name: "author", content: "Anfal Saleh" },
-      { property: "og:title", content: "Anfal Saleh — Dubai Real Estate Advisor" },
-      { property: "og:description", content: "قبل از انتخاب پروژه یا فروش ملک در دبی، بودجه، هدف، منطقه، سازنده و پلن پرداخت را با نگاه تحلیلی بررسی کنید." },
+      { title: i18n.t("seo.rootTitle") },
+      { name: "description", content: i18n.t("seo.rootDescription") },
+      { name: "author", content: i18n.t("nav.brand") },
+      { property: "og:title", content: i18n.t("seo.rootOgTitle") },
+      { property: "og:description", content: i18n.t("seo.rootOgDescription") },
       { property: "og:image", content: heroImg },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

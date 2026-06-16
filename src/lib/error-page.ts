@@ -18,13 +18,46 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <h1 id="title">This page did not load</h1>
+      <p id="body">Something went wrong. You can try again or return to the home page.</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button id="retry" class="primary" onclick="location.reload()">Try again</button>
+        <a id="home" class="secondary" href="/">Go home</a>
       </div>
     </div>
+    <script>
+      (function () {
+        var lang = localStorage.getItem("i18nextLng") || "en";
+        var rtl = lang === "fa" || lang === "ar";
+        var copies = {
+          fa: {
+            title: "این صفحه بارگذاری نشد",
+            body: "مشکلی پیش آمده است. می‌توانید دوباره تلاش کنید یا به صفحه اصلی برگردید.",
+            retry: "تلاش دوباره",
+            home: "بازگشت به خانه"
+          },
+          ar: {
+            title: "تعذر تحميل هذه الصفحة",
+            body: "حدثت مشكلة. يمكنك المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.",
+            retry: "حاول مرة أخرى",
+            home: "العودة إلى الرئيسية"
+          },
+          en: {
+            title: "This page did not load",
+            body: "Something went wrong. You can try again or return to the home page.",
+            retry: "Try again",
+            home: "Go home"
+          }
+        };
+        var copy = copies[lang] || copies.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = rtl ? "rtl" : "ltr";
+        document.getElementById("title").textContent = copy.title;
+        document.getElementById("body").textContent = copy.body;
+        document.getElementById("retry").textContent = copy.retry;
+        document.getElementById("home").textContent = copy.home;
+      })();
+    </script>
   </body>
 </html>`;
 }

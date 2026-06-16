@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, MessageCircle, Globe, Building2 } from "lucide-react";
+import { Menu, X, Send, Globe, Building2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useDirection } from "@/hooks/useDirection";
 import { WHATSAPP_URL } from "@/lib/constants";
@@ -17,6 +17,16 @@ export function Header() {
     { to: "/opportunities", label: t("nav.opportunities") },
     { to: "/consultation", label: t("nav.consultation") },
   ];
+  const languageOptions = [
+    { c: "fa", n: t("nav.langFa") },
+    { c: "en", n: t("nav.langEn") },
+    { c: "ar", n: t("nav.langAr") },
+  ];
+  const languageCodes: Record<string, string> = {
+    fa: t("nav.langCodeFa"),
+    en: t("nav.langCodeEn"),
+    ar: t("nav.langCodeAr"),
+  };
 
   const switchLang = (l: string) => {
     i18n.changeLanguage(l);
@@ -56,14 +66,14 @@ export function Header() {
             <button
               onClick={() => setLangOpen((v) => !v)}
               className="h-9 px-2.5 rounded-md border border-gold/30 hover:border-gold/60 flex items-center gap-1.5 text-xs font-medium transition-colors"
-              aria-label="Language"
+              aria-label={t("nav.languageLabel")}
             >
               <Globe className="h-3.5 w-3.5" />
-              <span className="uppercase">{lang}</span>
+              <span>{languageCodes[lang] ?? lang.toUpperCase()}</span>
             </button>
             {langOpen && (
               <div className={`absolute mt-2 ${isRtl ? "left-0" : "right-0"} bg-card text-foreground rounded-md shadow-lg border border-border min-w-[120px] overflow-hidden`}>
-                {[{ c: "fa", n: "فارسی" }, { c: "en", n: "English" }, { c: "ar", n: "العربية" }].map((o) => (
+                {languageOptions.map((o) => (
                   <button
                     key={o.c}
                     onClick={() => switchLang(o.c)}
@@ -82,14 +92,14 @@ export function Header() {
             rel="noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-gold text-ink hover:bg-gold-soft transition-colors text-xs font-semibold shadow-gold"
           >
-            <MessageCircle className="h-3.5 w-3.5" />
+            <Send className="h-3.5 w-3.5" />
             <span className="whitespace-nowrap">{t("nav.cta")}</span>
           </a>
 
           <button
             onClick={() => setOpen(true)}
             className="lg:hidden h-9 w-9 rounded-md border border-gold/30 flex items-center justify-center"
-            aria-label="Menu"
+            aria-label={t("nav.menuLabel")}
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -111,7 +121,7 @@ export function Header() {
                   <div className="text-[11px] text-gold-soft/80">{t("nav.tagline")}</div>
                 </div>
               </div>
-              <button onClick={() => setOpen(false)} className="h-9 w-9 rounded-md border border-gold/30 flex items-center justify-center" aria-label="Close">
+              <button onClick={() => setOpen(false)} className="h-9 w-9 rounded-md border border-gold/30 flex items-center justify-center" aria-label={t("nav.closeLabel")}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -133,7 +143,7 @@ export function Header() {
               rel="noreferrer"
               className="mt-auto inline-flex items-center justify-center gap-2 h-12 px-4 rounded-md bg-gold text-ink font-semibold"
             >
-              <MessageCircle className="h-5 w-5" />
+              <Send className="h-5 w-5" />
               {t("nav.cta")}
             </a>
           </div>

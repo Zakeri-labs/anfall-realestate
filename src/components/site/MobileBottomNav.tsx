@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Home, Briefcase, Building, MessageCircle } from "lucide-react";
+import { Home, Briefcase, Building, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { WHATSAPP_URL } from "@/lib/constants";
 
@@ -30,8 +30,8 @@ export function MobileBottomNav() {
           rel="noreferrer"
           className="flex flex-col items-center justify-center gap-0.5 bg-gold text-ink text-[10px] font-bold"
         >
-          <MessageCircle className="h-5 w-5" />
-          <span>پیام</span>
+          <Send className="h-5 w-5" />
+          <span>{t("nav.messageShort")}</span>
         </a>
       </div>
     </nav>

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { MessageCircle, ChevronDown, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Send, ChevronDown, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-advisor.jpg";
 import { useDirection } from "@/hooks/useDirection";
@@ -15,7 +15,7 @@ export function Hero() {
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={heroImg}
-          alt="Anfal — Persian-speaking Dubai property advisor helping buyers choose the right property path"
+          alt={t("hero.imageAlt")}
           className={`w-full h-full object-cover object-top opacity-55 ${isRtl ? "scale-x-[-1]" : ""}`}
           width={1920}
           height={1080}
@@ -50,7 +50,7 @@ export function Hero() {
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-gold text-ink font-semibold hover:bg-gold-soft transition-colors shadow-gold"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" />
+              <Send className="h-4 w-4 shrink-0" />
               <span>{t("hero.cta")}</span>
             </a>
             <a

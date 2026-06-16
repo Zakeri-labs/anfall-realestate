@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { MessageCircle } from "lucide-react";
+import { Send } from "lucide-react";
 import { Reveal } from "./Reveal";
 import ctaImg from "@/assets/cta-dubai.jpg";
 import { WHATSAPP_URL } from "@/lib/constants";
@@ -8,7 +8,7 @@ export function FinalCta() {
   const { t } = useTranslation();
   return (
     <section className="relative">
-      <img src={ctaImg} alt="مشاوره فارسی برای انتخاب ملک مناسب در دبی" loading="lazy" className="w-full h-auto block" />
+      <img src={ctaImg} alt={t("finalCta.imageAlt")} loading="lazy" className="w-full h-auto block" />
       <div className="absolute inset-0 bg-primary/10" />
       <div className="absolute inset-0 flex items-center">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-primary-foreground">
@@ -18,7 +18,7 @@ export function FinalCta() {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">{t("finalCta.title")}</h2>
             <p className="mt-3 text-sm sm:text-base text-primary-foreground/85 max-w-2xl">{t("finalCta.sub")}</p>
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-md bg-gold text-ink font-bold hover:bg-gold-soft transition-colors shadow-gold">
-              <MessageCircle className="h-4 w-4" />
+              <Send className="h-4 w-4" />
               {t("finalCta.cta")}
             </a>
           </div>

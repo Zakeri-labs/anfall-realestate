@@ -9,25 +9,25 @@ export function OpportunitiesSection() {
 
   const rows = [
     {
-      project: "Off-plan",
-      loc: "ورود مرحله‌ای و رشد سرمایه",
-      price: "پیش‌پرداخت و اقساط",
-      down: "سازنده، تحویل و قرارداد",
-      handover: "میان‌مدت",
+      project: t("opps.row1Project"),
+      loc: t("opps.row1Location"),
+      price: t("opps.row1Price"),
+      down: t("opps.row1Down"),
+      handover: t("opps.row1Handover"),
     },
     {
-      project: "Ready to Move",
-      loc: "سکونت یا اجاره سریع",
-      price: "سرمایه اولیه بالاتر",
-      down: "لوکیشن، شارژ و بازده اجاره",
-      handover: "فوری",
+      project: t("opps.row2Project"),
+      loc: t("opps.row2Location"),
+      price: t("opps.row2Price"),
+      down: t("opps.row2Down"),
+      handover: t("opps.row2Handover"),
     },
     {
-      project: "Villa / Lifestyle",
-      loc: "خانواده یا سرمایه بلندمدت",
-      price: "وابسته به منطقه",
-      down: "دسترسی، جامعه و نقدشوندگی",
-      handover: "متغیر",
+      project: t("opps.row3Project"),
+      loc: t("opps.row3Location"),
+      price: t("opps.row3Price"),
+      down: t("opps.row3Down"),
+      handover: t("opps.row3Handover"),
     },
   ];
 
@@ -43,7 +43,7 @@ export function OpportunitiesSection() {
         <Reveal delay={0.1}>
           <div className="mt-10 rounded-2xl overflow-hidden border border-border bg-card shadow-lg grid md:grid-cols-12">
             <div className="md:col-span-4 relative min-h-[220px] md:min-h-0">
-              <img src={oppImg} alt="نمونه فرصت‌های ملک در دبی با نگاه مشاوره‌ای" loading="lazy" className="w-full h-full object-cover absolute inset-0" />
+              <img src={oppImg} alt={t("opps.imageAlt")} loading="lazy" className="w-full h-full object-cover absolute inset-0" />
               <div className="absolute bottom-4 left-4 right-4 text-start text-primary-foreground">
                 <div className="text-[10px] uppercase tracking-wider text-gold mb-1">{t("opps.featuredLabel")}</div>
                 <div className="text-sm font-bold">{t("opps.featuredTitle")}</div>

@@ -8,12 +8,13 @@ import { MistakesTestimonialsSection } from "@/components/site/MistakesTestimoni
 import { OpportunitiesSection } from "@/components/site/OpportunitiesSection";
 import { FaqFormSection } from "@/components/site/FaqFormSection";
 import { FinalCta } from "@/components/site/FinalCta";
+import i18n from "@/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "انفال صالح — مشاور خرید، فروش و سرمایه‌گذاری ملک در دبی" },
-      { name: "description", content: "مشاوره فارسی و خودمونی برای بررسی پروژه‌های دبی، آماده‌تحویل، off-plan، ویلا، فروش ملک، بودجه و پلن پرداخت." },
+      { title: i18n.t("seo.homeTitle") },
+      { name: "description", content: i18n.t("seo.homeDescription") },
     ],
   }),
   component: Index,

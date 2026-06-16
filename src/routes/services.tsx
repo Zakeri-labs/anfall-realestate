@@ -2,17 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal, SectionEyebrow } from "@/components/site/Reveal";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import propertyImg from "@/assets/service-property.jpg";
 import residencyImg from "@/assets/service-residency.jpg";
 import companyImg from "@/assets/service-company.jpg";
 import { WHATSAPP_URL } from "@/lib/constants";
+import i18n from "@/i18n";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "مسیرهای خرید، فروش و سرمایه‌گذاری ملک در دبی — انفال صالح" },
-      { name: "description", content: "مقایسه مسیرهای off-plan، آماده‌تحویل، ویلا، فروش ملک و سرمایه‌گذاری در دبی با مشاوره فارسی و تحلیل پروژه." },
+      { title: i18n.t("seo.servicesTitle") },
+      { name: "description", content: i18n.t("seo.servicesDescription") },
     ],
   }),
   component: ServicesPage,
@@ -65,7 +66,7 @@ function ServicesPage() {
           <SectionEyebrow>{t("servicesPage.bottomEyebrow")}</SectionEyebrow>
           <h2 className="mt-3 text-2xl font-bold text-primary">{t("servicesPage.bottomTitle")}</h2>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground font-semibold">
-            <MessageCircle className="h-4 w-4" />
+            <Send className="h-4 w-4" />
             {t("servicesPage.bottomCta")}
           </a>
         </div>

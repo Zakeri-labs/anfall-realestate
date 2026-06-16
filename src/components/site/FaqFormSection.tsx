@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, MessageCircle, Send } from "lucide-react";
+import { ChevronDown, Send } from "lucide-react";
 import { Reveal, SectionEyebrow } from "./Reveal";
 import formImg from "@/assets/form-dubai.jpg";
 import { WHATSAPP_URL } from "@/lib/constants";
@@ -43,7 +43,7 @@ export function FaqFormSection() {
             ))}
           </div>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-md bg-gold text-ink font-semibold hover:bg-gold-soft transition-colors">
-            <MessageCircle className="h-4 w-4" />
+            <Send className="h-4 w-4" />
             {t("faq.cta")}
           </a>
         </Reveal>
@@ -75,7 +75,7 @@ export function FaqFormSection() {
               <p className="text-[11px] text-muted-foreground text-center">{t("form.privacy")}</p>
             </form>
             <div className="sm:col-span-2 rounded-2xl overflow-hidden relative min-h-[260px] hidden sm:block">
-              <img src={formImg} alt="فرم بررسی مسیر خرید ملک در دبی برای خریداران فارسی‌زبان" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={formImg} alt={t("form.imageAlt")} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
             </div>
           </div>
         </Reveal>

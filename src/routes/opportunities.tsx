@@ -3,12 +3,13 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { OpportunitiesSection } from "@/components/site/OpportunitiesSection";
 import { FinalCta } from "@/components/site/FinalCta";
 import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 
 export const Route = createFileRoute("/opportunities")({
   head: () => ({
     meta: [
-      { title: "فرصت‌های دبی با فیلتر تحلیلی — انفال صالح" },
-      { name: "description", content: "نمونه مسیرهای قابل بررسی در بازار ملک دبی؛ off-plan، آماده‌تحویل و ویلا بر اساس بودجه، سازنده، منطقه و زمان‌بندی." },
+      { title: i18n.t("seo.opportunitiesTitle") },
+      { name: "description", content: i18n.t("seo.opportunitiesDescription") },
     ],
   }),
   component: OppsPage,

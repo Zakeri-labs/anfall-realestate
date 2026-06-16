@@ -47,7 +47,7 @@ export function BudgetProcessSection() {
         <Reveal delay={0.1}>
           <div className="rounded-2xl overflow-hidden border border-border bg-card relative h-full min-h-[420px]">
             <div className="absolute inset-0">
-              <img src={processImg} alt="فرایند مشاوره انتخاب ملک در دبی با انفال" loading="lazy" className="w-full h-full object-cover" />
+              <img src={processImg} alt={t("media.processAlt")} loading="lazy" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-l rtl:bg-gradient-to-r from-[oklch(0.22_0.04_175/0.97)] via-[oklch(0.22_0.04_175/0.85)] to-[oklch(0.22_0.04_175/0.3)]" />
             </div>
             <div className="relative p-6 sm:p-8 text-primary-foreground h-full flex flex-col">
