@@ -8,7 +8,7 @@ export function FinalCta() {
   const { t } = useTranslation();
   return (
     <section className="relative">
-      <img src={ctaImg} alt="Dubai skyline" loading="lazy" className="w-full h-auto block" />
+      <img src={ctaImg} alt="مشاوره فارسی برای انتخاب ملک مناسب در دبی" loading="lazy" className="w-full h-auto block" />
       <div className="absolute inset-0 bg-primary/10" />
       <div className="absolute inset-0 flex items-center">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-primary-foreground">

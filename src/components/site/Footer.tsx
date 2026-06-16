@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, MessageCircle, MapPin, Phone, AtSign, Building2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { WHATSAPP_URL, WHATSAPP_NUMBER, INSTAGRAM_URL, THREADS_URL, ADDRESS } from "@/lib/constants";
+import { WHATSAPP_URL, WHATSAPP_NUMBER, INSTAGRAM_URL, ADDRESS } from "@/lib/constants";
 
 export function Footer() {
   const { t } = useTranslation();
@@ -38,7 +38,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-gold mb-3">{t("footer.contact")}</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
               <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-gold" /><a href={WHATSAPP_URL} className="hover:text-gold">{WHATSAPP_NUMBER}</a></li>
-              <li className="flex items-center gap-2"><AtSign className="h-4 w-4 text-gold" /><a href="mailto:info@imanattabaei.com" className="hover:text-gold">info@imanattabaei.com</a></li>
+              <li className="flex items-center gap-2"><AtSign className="h-4 w-4 text-gold" /><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="hover:text-gold">@anfall_realestate</a></li>
               <li className="flex items-start gap-2"><MapPin className="h-4 w-4 text-gold mt-0.5 shrink-0" /><span>{ADDRESS}</span></li>
             </ul>
           </div>
@@ -49,14 +49,14 @@ export function Footer() {
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="h-10 w-10 rounded-md border border-gold/30 hover:border-gold flex items-center justify-center transition-colors">
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href={THREADS_URL} target="_blank" rel="noreferrer" aria-label="Threads" className="h-10 w-10 rounded-md border border-gold/30 hover:border-gold flex items-center justify-center transition-colors">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Telegram link in Instagram bio" className="h-10 w-10 rounded-md border border-gold/30 hover:border-gold flex items-center justify-center transition-colors">
                 <AtSign className="h-4 w-4" />
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="h-10 w-10 rounded-md bg-gold text-ink hover:bg-gold-soft flex items-center justify-center">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Direct message" className="h-10 w-10 rounded-md bg-gold text-ink hover:bg-gold-soft flex items-center justify-center">
                 <MessageCircle className="h-4 w-4" />
               </a>
             </div>
-            <p className="text-xs text-primary-foreground/60 mt-4">@imanov_realestate</p>
+            <p className="text-xs text-primary-foreground/60 mt-4">@anfall_realestate</p>
           </div>
         </div>
 

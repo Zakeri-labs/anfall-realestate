@@ -7,8 +7,8 @@ export function MobileBottomNav() {
   const { t } = useTranslation();
   const items = [
     { to: "/", icon: Home, label: t("nav.home") },
-    { to: "/services", icon: Briefcase, label: t("nav.services") },
-    { to: "/opportunities", icon: Building, label: t("nav.opportunities") },
+    { to: "/services", icon: Briefcase, label: t("nav.servicesShort") },
+    { to: "/opportunities", icon: Building, label: t("nav.opportunitiesShort") },
   ];
   return (
     <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-emerald-gradient text-primary-foreground border-t border-gold/20">
@@ -31,7 +31,7 @@ export function MobileBottomNav() {
           className="flex flex-col items-center justify-center gap-0.5 bg-gold text-ink text-[10px] font-bold"
         >
           <MessageCircle className="h-5 w-5" />
-          <span>WhatsApp</span>
+          <span>پیام</span>
         </a>
       </div>
     </nav>

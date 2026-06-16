@@ -11,8 +11,8 @@ import { WHATSAPP_URL } from "@/lib/constants";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Iman Attabaei | Dubai Entry Advisor" },
-      { name: "description", content: "Three advisory paths: property purchase, residency through investment, and company registration in Dubai." },
+      { title: "مسیرهای خرید، فروش و سرمایه‌گذاری ملک در دبی — انفال صالح" },
+      { name: "description", content: "مقایسه مسیرهای off-plan، آماده‌تحویل، ویلا، فروش ملک و سرمایه‌گذاری در دبی با مشاوره فارسی و تحلیل پروژه." },
     ],
   }),
   component: ServicesPage,
@@ -39,7 +39,11 @@ function ServicesPage() {
   ];
   return (
     <SiteLayout>
-      <PageHero eyebrow={t("paths.eyebrow")} title={t("nav.services")} sub={t("paths.sub")} />
+      <PageHero
+        eyebrow={t("servicesPage.heroEyebrow")}
+        title={t("servicesPage.heroTitle")}
+        sub={t("servicesPage.heroSub")}
+      />
       <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
           {cards.map((c, i) => (
@@ -50,7 +54,7 @@ function ServicesPage() {
                   <h3 className="text-lg font-bold text-primary">{c.title}</h3>
                   <p className="text-sm text-muted-foreground mt-2 flex-1">{c.desc}</p>
                   <Link to="/consultation" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-primary">
-                    {t("paths.cta")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                    {t("servicesPage.cardCta")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                   </Link>
                 </div>
               </article>
@@ -58,11 +62,11 @@ function ServicesPage() {
           ))}
         </div>
         <div className="text-center mt-12">
-          <SectionEyebrow>{t("reframe.eyebrow")}</SectionEyebrow>
-          <h2 className="mt-3 text-2xl font-bold text-primary">{t("reframe.title")}</h2>
+          <SectionEyebrow>{t("servicesPage.bottomEyebrow")}</SectionEyebrow>
+          <h2 className="mt-3 text-2xl font-bold text-primary">{t("servicesPage.bottomTitle")}</h2>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground font-semibold">
             <MessageCircle className="h-4 w-4" />
-            {t("paths.cta")}
+            {t("servicesPage.bottomCta")}
           </a>
         </div>
       </section>

@@ -12,8 +12,8 @@ import { FinalCta } from "@/components/site/FinalCta";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Iman Attabaei — Persian-speaking Dubai Entry Advisor" },
-      { name: "description", content: "Property purchase, residency and company setup in Dubai with Persian-speaking, step-by-step guidance." },
+      { title: "انفال صالح — مشاور خرید، فروش و سرمایه‌گذاری ملک در دبی" },
+      { name: "description", content: "مشاوره فارسی و خودمونی برای بررسی پروژه‌های دبی، آماده‌تحویل، off-plan، ویلا، فروش ملک، بودجه و پلن پرداخت." },
     ],
   }),
   component: Index,

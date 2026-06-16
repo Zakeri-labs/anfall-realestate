@@ -8,9 +8,27 @@ export function OpportunitiesSection() {
   const { t } = useTranslation();
 
   const rows = [
-    { project: "Sobha", loc: "Mohammed Bin Rashid City", price: "AED 1,250,000", down: "20%", handover: "2027" },
-    { project: "Dubai", loc: "Dubai Creek", price: "AED 1,650,000", down: "10%", handover: "2026" },
-    { project: "JVC", loc: "JVC, Dubai", price: "AED 750,000", down: "15%", handover: "2025" },
+    {
+      project: "Off-plan",
+      loc: "ورود مرحله‌ای و رشد سرمایه",
+      price: "پیش‌پرداخت و اقساط",
+      down: "سازنده، تحویل و قرارداد",
+      handover: "میان‌مدت",
+    },
+    {
+      project: "Ready to Move",
+      loc: "سکونت یا اجاره سریع",
+      price: "سرمایه اولیه بالاتر",
+      down: "لوکیشن، شارژ و بازده اجاره",
+      handover: "فوری",
+    },
+    {
+      project: "Villa / Lifestyle",
+      loc: "خانواده یا سرمایه بلندمدت",
+      price: "وابسته به منطقه",
+      down: "دسترسی، جامعه و نقدشوندگی",
+      handover: "متغیر",
+    },
   ];
 
   return (
@@ -25,10 +43,10 @@ export function OpportunitiesSection() {
         <Reveal delay={0.1}>
           <div className="mt-10 rounded-2xl overflow-hidden border border-border bg-card shadow-lg grid md:grid-cols-12">
             <div className="md:col-span-4 relative min-h-[220px] md:min-h-0">
-              <img src={oppImg} alt="Dubai Marina" loading="lazy" className="w-full h-full object-cover absolute inset-0" />
+              <img src={oppImg} alt="نمونه فرصت‌های ملک در دبی با نگاه مشاوره‌ای" loading="lazy" className="w-full h-full object-cover absolute inset-0" />
               <div className="absolute bottom-4 left-4 right-4 text-start text-primary-foreground">
-                <div className="text-[10px] uppercase tracking-wider text-gold mb-1">Featured</div>
-                <div className="text-sm font-bold">Dubai Marina Projects</div>
+                <div className="text-[10px] uppercase tracking-wider text-gold mb-1">{t("opps.featuredLabel")}</div>
+                <div className="text-sm font-bold">{t("opps.featuredTitle")}</div>
               </div>
             </div>
             <div className="md:col-span-8 overflow-x-auto">
@@ -37,7 +55,7 @@ export function OpportunitiesSection() {
                   <tr>
                     <th className="px-4 py-3 text-start font-medium">{t("opps.project")}</th>
                     <th className="px-4 py-3 text-start font-medium hidden sm:table-cell">{t("opps.location")}</th>
-                    <th className="px-4 py-3 text-start font-medium">Price</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("opps.price")}</th>
                     <th className="px-4 py-3 text-start font-medium">{t("opps.down")}</th>
                     <th className="px-4 py-3 text-start font-medium hidden sm:table-cell">{t("opps.handover")}</th>
                   </tr>

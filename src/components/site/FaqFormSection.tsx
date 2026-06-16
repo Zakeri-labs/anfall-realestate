@@ -60,9 +60,9 @@ export function FaqFormSection() {
             >
               <select className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm">
                 <option>{t("form.goal")}</option>
-                <option>{t("paths.p1Title")}</option>
-                <option>{t("paths.p2Title")}</option>
-                <option>{t("paths.p3Title")}</option>
+                <option>{t("form.option1")}</option>
+                <option>{t("form.option2")}</option>
+                <option>{t("form.option3")}</option>
               </select>
               <input className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm" placeholder={t("form.budget")} />
               <input className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm" placeholder={t("form.timeline")} />
@@ -75,7 +75,7 @@ export function FaqFormSection() {
               <p className="text-[11px] text-muted-foreground text-center">{t("form.privacy")}</p>
             </form>
             <div className="sm:col-span-2 rounded-2xl overflow-hidden relative min-h-[260px] hidden sm:block">
-              <img src={formImg} alt="Dubai Marina" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={formImg} alt="فرم بررسی مسیر خرید ملک در دبی برای خریداران فارسی‌زبان" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
             </div>
           </div>
         </Reveal>

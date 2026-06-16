@@ -15,7 +15,7 @@ export function Hero() {
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={heroImg}
-          alt="Iman Attabaei — Persian Dubai property advisor at his Sheikh Zayed Road office"
+          alt="Anfal — Persian-speaking Dubai property advisor helping buyers choose the right property path"
           className={`w-full h-full object-cover object-top opacity-55 ${isRtl ? "scale-x-[-1]" : ""}`}
           width={1920}
           height={1080}
@@ -54,7 +54,7 @@ export function Hero() {
               <span>{t("hero.cta")}</span>
             </a>
             <a
-              href="#opportunities"
+              href="#form"
               className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-gold/50 hover:bg-white/5 transition-colors font-medium"
             >
               {t("hero.cta2")}
@@ -85,9 +85,9 @@ export function Hero() {
               <div className="relative">
                 <select className="w-full h-9 rounded-md border border-primary/25 bg-white/40 px-3 text-sm text-primary appearance-none">
                   <option className="text-foreground">{t("hero.formGoal")}</option>
-                  <option className="text-foreground">{t("paths.p1Title")}</option>
-                  <option className="text-foreground">{t("paths.p2Title")}</option>
-                  <option className="text-foreground">{t("paths.p3Title")}</option>
+                  <option className="text-foreground">{t("hero.formOption1")}</option>
+                  <option className="text-foreground">{t("hero.formOption2")}</option>
+                  <option className="text-foreground">{t("hero.formOption3")}</option>
                 </select>
                 <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary/70 pointer-events-none" />
               </div>
